@@ -24,7 +24,13 @@ def num_eights(n):
     ...       ['Assign', 'AnnAssign', 'AugAssign', 'NamedExpr', 'For', 'While'])
     True
     """
-    "*** YOUR CODE HERE ***"
+    if n == 0:
+        return 0
+    else:
+        if n % 10 == 8:
+            return 1 + num_eights(n // 10)
+        else:
+            return num_eights(n // 10)
 
 
 def digit_distance(n):
@@ -46,7 +52,10 @@ def digit_distance(n):
     ...       ['For', 'While'])
     True
     """
-    "*** YOUR CODE HERE ***"
+    if n < 10:
+        return 0
+    else:
+        return abs((n % 100) // 10 - n % 10) + digit_distance(n // 10)
 
 
 def interleaved_sum(n, odd_func, even_func):
@@ -70,7 +79,12 @@ def interleaved_sum(n, odd_func, even_func):
     >>> check(HW_SOURCE_FILE, 'interleaved_sum', ['BitAnd', 'BitOr', 'BitXor']) # ban bitwise operators, don't worry about these if you don't know what they are
     True
     """
-    "*** YOUR CODE HERE ***"
+    def sum_num(i, f, g):
+        if i > n:
+            return 0
+        return f(i) + sum_num(i + 1, g, f)
+    return sum_num(1, odd_func, even_func)
+    # 用常规做法会发现无法判断n奇偶性，于是一个选择是在其内部再定义一个函数从1开始加起
 
 
 def next_smaller_dollar(bill):
@@ -101,12 +115,35 @@ def count_dollars(total):
     344
     >>> count_dollars(200) # How many ways to make change for 200 dollars?
     3274
+    >>> count_dollars(1) 
+    1
     >>> from construct_check import check
     >>> # ban iteration
     >>> check(HW_SOURCE_FILE, 'count_dollars', ['While', 'For'])
     True
     """
-    "*** YOUR CODE HERE ***"
+    def split_num(m, n):
+        if n < m:
+            return split_num(next_smaller_dollar(m), n)
+        if m == 1:
+            return 1
+        if n == m:
+            return 1 + split_num(next_smaller_dollar(m), n)
+        return split_num(m, n - m) + split_num(next_smaller_dollar(m), n)
+    if total >= 100:
+        return split_num(100, total)
+    elif total >= 50:
+        return split_num(50, total)
+    elif total >= 20:
+        return split_num(20, total)
+    elif total >= 10:
+        return split_num(10, total)
+    elif total >= 5:
+        return split_num(5, total)
+    elif total >= 1:
+        return split_num(1, total)
+    else:
+        return 0
 
 
 def next_larger_dollar(bill):
