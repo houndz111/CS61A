@@ -164,7 +164,7 @@ def count_dollars_upward(total):
 
     >>> count_dollars_upward(15)  # 15 $1 bills, 10 $1 & 1 $5 bills, ... 1 $5 & 1 $10 bills
     6
-    >>> count_dollars_upward(10)  # 10 $1 bills, 5 $1 & 1 $5 bills, 2 $5 bills, 10 $1 bills
+    >>> count_dollars_upward(10)  # 10 $1 bills, 5 $1 & 1 $5 bills, 2 $5 bills, 1 $10 bills
     4
     >>> count_dollars_upward(20)  # 20 $1 bills, 15 $1 & $5 bills, ... 1 $20 bill
     10
@@ -179,7 +179,26 @@ def count_dollars_upward(total):
     >>> check(HW_SOURCE_FILE, 'count_dollars_upward', ['While', 'For'])
     True
     """
-    "*** YOUR CODE HERE ***"
+    def split_num(m, n):
+            if m == 1:
+                return 1
+            if n < m:
+                return split_num(next_smaller_dollar(m), n)
+            if n == m:
+                return 1 + split_num(next_smaller_dollar(m), n)
+            return split_num(m, n - m) + split_num(next_smaller_dollar(m), n)
+    def split_num_usem(m, n): #必须使用m
+        if m ==100:
+            return split_num(m, n - m)
+        if m == 1:
+            return 1 + split_num_usem(next_larger_dollar(m), n)
+        if m == n:
+            return 1
+        if m > n:
+            return 0
+        return split_num_usem(next_larger_dollar(m), n) + split_num(m, n - m)
+    return split_num_usem(1, total)
+        
 
 
 def print_move(origin, destination):
